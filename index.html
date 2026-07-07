@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Realistic FPS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="ui-container">
+        <!-- Main Menu -->
+        <div id="main-menu" class="screen active">
+            <h1>Realistic FPS</h1>
+            <button id="btn-singleplayer">Single Player</button>
+            <button id="btn-multiplayer">Multiplayer</button>
+        </div>
+
+        <!-- Multiplayer Lobby -->
+        <div id="multiplayer-lobby" class="screen hidden">
+            <h2>Multiplayer Lobby</h2>
+            <div class="lobby-controls">
+                <button id="btn-host-game">Host Game</button>
+                <div class="join-controls">
+                    <input type="text" id="input-room-code" placeholder="Enter Room Code">
+                    <button id="btn-join-game">Join Game</button>
+                </div>
+            </div>
+            <div id="lobby-status"></div>
+            <div id="room-code-display" class="hidden">
+                Room Code: <span id="current-room-code"></span>
+            </div>
+            <ul id="player-list"></ul>
+            <button id="btn-start-game" class="hidden">Start Game</button>
+            <button id="btn-back-main" class="secondary">Back</button>
+        </div>
+
+        <!-- Preparation Phase -->
+        <div id="prep-phase" class="screen hidden">
+            <h2>Preparation Phase - Choose Loadout</h2>
+            <div id="prep-timer">10</div>
+            <div class="loadout-selection">
+                <select id="primary-weapon">
+                    <option value="ar">Assault Rifle</option>
+                    <option value="smg">SMG</option>
+                    <option value="shotgun">Shotgun</option>
+                    <option value="sniper">Sniper Rifle</option>
+                </select>
+                <select id="secondary-weapon">
+                    <option value="pistol">Pistol</option>
+                    <option value="tactical">Tactical Knife</option>
+                </select>
+            </div>
+            <p>Waiting for combat to begin...</p>
+        </div>
+
+        <!-- In-game HUD -->
+        <div id="hud" class="screen hidden">
+            <div id="crosshair">+</div>
+
+            <div class="hud-bottom-left">
+                <div id="health-bar-container">
+                    <div id="health-bar"></div>
+                </div>
+                <div id="health-text">100 HP</div>
+            </div>
+
+            <div class="hud-bottom-right">
+                <div id="weapon-name">Assault Rifle</div>
+                <div id="ammo-counter"><span id="current-ammo">30</span> / <span id="reserve-ammo">90</span></div>
+            </div>
+
+            <div class="hud-top-right">
+                <div id="mini-map">
+                    <!-- Minimap contents -->
+                </div>
+            </div>
+
+            <div class="hud-top-left">
+                <div id="objectives">
+                    <h3>Objectives</h3>
+                    <ul id="objective-list">
+                        <li>Survive the wave</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Damage/Hit indicators -->
+            <div id="damage-overlay"></div>
+        </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>
